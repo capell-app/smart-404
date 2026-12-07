@@ -60,6 +60,9 @@
             "view": "capell-smart-404::widget"
         }
     ],
+    "uninstall": {
+        "dataBehaviour": "keeps"
+    },
     "database": {
         "migrationGroup": "content-product",
         "migrations": false,
