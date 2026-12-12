@@ -19,9 +19,8 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
 
-it('honours the enabled setting in the initial error response', function (bool $enabled, bool $configEnabled): void {
-    config()->set('capell-smart-404.enabled', $configEnabled);
-    Smart404Settings::fake(['enabled' => $enabled, 'max_suggestions' => 5]);
+it('renders suggestions in the initial error response without a stored setting', function (): void {
+    Smart404Settings::fake(['max_suggestions' => 5]);
 
     Route::get('/smart404-setting-error', static function (): Response {
         $state = (new FrontendState)->markAsError();
@@ -49,33 +48,25 @@ it('honours the enabled setting in the initial error response', function (bool $
     $html = $response->getContent();
     assert(is_string($html));
     $dom = new RenderedHtml($html);
-    $expected = $enabled ? 1 : 0;
 
-    expect($dom->count('//*[@id="capell-smart-404"]'))->toBe($expected)
-        ->and($dom->count('//script[@src="' . route('capell-smart-404.script', [], false) . '"]'))->toBe($expected)
-        ->and($dom->count('//link[@href="' . route('capell-smart-404.styles', [], false) . '"]'))->toBe($expected)
-        ->and($dom->count('//a[@href="/docs"]'))->toBe($expected);
-})->with([
-    'enabled' => [true, true],
-    'disabled' => [false, true],
-    'saved setting takes precedence' => [true, false],
-]);
+    expect($dom->count('//*[@id="capell-smart-404"]'))->toBe(1)
+        ->and($dom->count('//script[@src="' . route('capell-smart-404.script', [], false) . '"]'))->toBe(1)
+        ->and($dom->count('//link[@href="' . route('capell-smart-404.styles', [], false) . '"]'))->toBe(1)
+        ->and($dom->count('//a[@href="/docs"]'))->toBe(1);
+});
 
-it('keeps the suggestions endpoint disabled through settings and config fallback', function (string $mode): void {
-    config()->set('capell-smart-404.enabled', $mode === 'saved');
-    if ($mode === 'saved') {
-        Smart404Settings::fake(['enabled' => false, 'max_suggestions' => 5]);
-    } elseif ($mode === 'uninstalled') {
-        app()->offsetUnset(Smart404Settings::class);
-    } else {
-        app()->bind(Smart404Settings::class, static fn (): never => throw new RuntimeException('Settings unavailable.'));
-    }
+it('serves the suggestions endpoint whatever an old enabled config value says', function (): void {
+    // Catches: the endpoint being gated on the removed smart_404.enabled setting or its config fallback again.
+    config()->set('capell-smart-404.enabled', false);
+    app()->offsetUnset(Smart404Settings::class);
 
-    $this->get('/smart-404/suggestions?path=%2Fmissing')->assertNotFound();
-})->with(['saved', 'uninstalled', 'unavailable']);
+    $this->get('/smart-404/suggestions?path=%2Fmissing')
+        ->assertOk()
+        ->assertJsonStructure(['suggestions']);
+});
 
-it('prepares suggestions only while Smart404 is enabled', function (bool $enabled): void {
-    Smart404Settings::fake(['enabled' => $enabled, 'max_suggestions' => 5]);
+it('prepares suggestions for every error render', function (): void {
+    Smart404Settings::fake(['max_suggestions' => 5]);
     $context = new FrontendState;
 
     Event::dispatch(new FrontendRenderPreparing(
@@ -90,9 +81,9 @@ it('prepares suggestions only while Smart404 is enabled', function (bool $enable
         ),
     ));
 
-    if ($enabled) {
-        expect($context->getFrontendData('smart-404.suggestions'))->toBeInstanceOf(Collection::class);
-    } else {
-        expect($context->getFrontendData('smart-404.suggestions'))->toBeNull();
-    }
-})->with(['enabled' => true, 'disabled' => false]);
+    expect($context->getFrontendData('smart-404.suggestions'))->toBeInstanceOf(Collection::class);
+});
+
+it('no longer offers an enabled setting', function (): void {
+    expect(property_exists(Smart404Settings::class, 'enabled'))->toBeFalse();
+});

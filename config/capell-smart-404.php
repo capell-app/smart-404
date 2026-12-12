@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 return [
-    'enabled' => true,
     'max_suggestions' => 5,
     'max_candidates' => 250,
     'minimum_similarity' => 0.55,

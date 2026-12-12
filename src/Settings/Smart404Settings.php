@@ -11,8 +11,6 @@ use Spatie\LaravelSettings\Settings;
 
 final class Smart404Settings extends Settings implements SettingsContract, SettingsSchemaContract
 {
-    public bool $enabled = true;
-
     public int $max_suggestions = 5;
 
     public static function group(): string

@@ -7,7 +7,6 @@ namespace Capell\Smart404\Support\RenderHooks;
 use Capell\Core\Contracts\Rendering\RenderHookExtensionInterface;
 use Capell\Core\Data\Rendering\RenderHookContext;
 use Capell\Frontend\Facades\Frontend;
-use Capell\Smart404\Actions\IsSmart404EnabledAction;
 use Capell\Smart404\Data\Smart404SuggestionData;
 use Override;
 
@@ -16,7 +15,7 @@ final class RegisterSmart404Hook implements RenderHookExtensionInterface
     #[Override]
     public function render(RenderHookContext $context): string
     {
-        if (! Frontend::isError() || ! IsSmart404EnabledAction::run()) {
+        if (! Frontend::isError()) {
             return '';
         }
 

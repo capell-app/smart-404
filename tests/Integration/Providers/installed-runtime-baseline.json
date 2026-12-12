@@ -5,10 +5,10 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "4e8eaae89410b50df5f6c1be224c53ba707be7b9",
+                "commit": "ad36399b797882a3ccd556bd28327a254254df1c",
                 "providers": {
                     "Providers/AdminServiceProvider.php": "5b68677b742b975f264848276fa142c92b00a99033b2c59fd5c1266625ff68fd",
-                    "Providers/Smart404ServiceProvider.php": "28dceac11333b9a637c3cd5d37ef20ed09698ec309775983729ad0ab70eaa256"
+                    "Providers/Smart404ServiceProvider.php": "ad114ca2ccf92e25dbd40d82aebc7c6b2c70f1aa65830c6b92218c92bf63e491"
                 },
                 "configure": null
             },
@@ -17,7 +17,6 @@
                 "config-defaults": {
                     "capell-smart-404.php": {
                         "client_timeout_ms": 2000,
-                        "enabled": true,
                         "max_candidates": 250,
                         "max_suggestions": 5,
                         "minimum_similarity": 0.55,
@@ -27,7 +26,6 @@
                 "config-keys": [
                     "capell-smart-404",
                     "capell-smart-404.client_timeout_ms",
-                    "capell-smart-404.enabled",
                     "capell-smart-404.max_candidates",
                     "capell-smart-404.max_suggestions",
                     "capell-smart-404.minimum_similarity",
@@ -66,7 +64,7 @@
                     "Capell\\Frontend\\Events\\FrontendRenderPreparing": [
                         [
                             "<package>/src/Providers/Smart404ServiceProvider.php",
-                            "static Capell\\Smart404\\Providers\\Smart404ServiceProvider(Capell\\Frontend\\Events\\FrontendRenderPreparing $event):void source=11489a4c49de2646be8c69ca9b046e35",
+                            "static Capell\\Smart404\\Providers\\Smart404ServiceProvider(Capell\\Frontend\\Events\\FrontendRenderPreparing $event):void source=92a93f104c87ed2736cafd63a4ae0b78",
                             []
                         ]
                     ]
@@ -260,7 +258,6 @@
                 "config-defaults": {
                     "capell-smart-404.php": {
                         "client_timeout_ms": 2000,
-                        "enabled": true,
                         "max_candidates": 250,
                         "max_suggestions": 5,
                         "minimum_similarity": 0.55,
@@ -270,7 +267,6 @@
                 "config-keys": [
                     "capell-smart-404",
                     "capell-smart-404.client_timeout_ms",
-                    "capell-smart-404.enabled",
                     "capell-smart-404.max_candidates",
                     "capell-smart-404.max_suggestions",
                     "capell-smart-404.minimum_similarity",

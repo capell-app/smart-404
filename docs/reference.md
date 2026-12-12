@@ -29,6 +29,7 @@ Smart 404 is an **Available** Capell package in the **Capell Search & SEO** prod
 ### Settings migrations
 
 - `packages/smart-404/database/settings/2026_08_08_000001_create_smart_404_settings.php`
+- `packages/smart-404/database/settings/2026_12_10_000001_delete_smart_404_single_value_settings.php`
 
 ### Settings classes
 
@@ -45,7 +46,6 @@ Smart 404 is an **Available** Capell package in the **Capell Search & SEO** prod
 ### Actions
 
 - `InstallSmart404PackageAction`
-- `IsSmart404EnabledAction`
 - `ResolveSmart404SuggestionsAction`
 
 ### Data objects

@@ -70,6 +70,8 @@ The resolver uses the shared registry, a fixed similarity threshold, safe relati
 
 No manual steps between minor versions.
 
+Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
+
 ## Next Steps
 
 - [Package docs](docs/README.md)

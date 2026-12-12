@@ -6,7 +6,6 @@ namespace Capell\Smart404\Http\Controllers;
 
 use Capell\Core\Models\SiteDomain;
 use Capell\Frontend\Contracts\FrontendContextReader;
-use Capell\Smart404\Actions\IsSmart404EnabledAction;
 use Capell\Smart404\Actions\ResolveSmart404SuggestionsAction;
 use Capell\Smart404\Data\Smart404SuggestionData;
 use Illuminate\Http\JsonResponse;
@@ -17,8 +16,6 @@ final class Smart404SuggestionsController
 {
     public function __invoke(Request $request): JsonResponse
     {
-        abort_unless(IsSmart404EnabledAction::run(), 404);
-
         $path = $request->query('path');
         if (! is_string($path) || $this->malformedPath($path)) {
             return response()->json(['message' => trans('capell-smart-404::generic.invalid_path')], 422);
