@@ -10,7 +10,7 @@
     "description": "Adds a short list of close-matching pages to your not found page, chosen from live public pages in the same site and language.",
     "product": {
         "group": "Capell Search & SEO",
-        "tier": "premium",
+        "tier": "free",
         "bundle": "search-seo"
     },
     "namespace": "Capell\\Smart404",
@@ -143,10 +143,10 @@
         }
     ],
     "commercial": {
-        "proposedLicense": "paid",
+        "proposedLicense": "free",
         "requestedCertification": "first-party",
-        "supportPolicy": "priority",
-        "privateDocsRequested": true
+        "supportPolicy": "capell-first-party",
+        "privateDocsRequested": false
     },
     "marketplace": {
         "summary": "Offers visitors on a not found page up to ten likely pages, matched to the address they asked for, with an on and off switch.",

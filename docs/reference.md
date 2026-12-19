@@ -9,7 +9,7 @@ Developer reference for `capell-app/smart-404`. Start with the [README](../READM
 Smart 404 is an **Available** Capell package in the **Capell Search & SEO** product group. It ships as `capell-app/smart-404` and extends these surfaces: admin, frontend, console.
 
 - Status: Available
-- Tier: paid
+- Tier: free
 - Bundle: search-seo
 - Composer package: `capell-app/smart-404`
 - Namespace: `Capell\Smart404`
